@@ -232,6 +232,8 @@ app.get('/api/ops/delays', auth('admin'), h(async (req, res) => {
   res.json({ delays: all.filter(f => f.delay_reason !== 'NONE').map(f => ({ order_id: f.id, reason: f.delay_reason })) });
 }));
 
+app.get('/', (req, res) => res.json({ service: 'Tomato Live', status: 'ok', docs: '/docs' }));
+
 // ---- docs ----
 const paths = {};
 for (const [m, p] of [['post','/api/auth/register'],['post','/api/auth/login'],['post','/api/eval/actors'],
